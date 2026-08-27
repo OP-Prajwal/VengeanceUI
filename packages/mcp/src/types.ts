@@ -1,5 +1,12 @@
 export type PackageManager = "npm" | "pnpm" | "bun" | "yarn";
 
+export interface PropDef {
+  prop: string;
+  type: string;
+  defaultValue?: string;
+  description: string;
+}
+
 export interface ComponentEntry {
   name: string;
   slug: string;
@@ -13,8 +20,8 @@ export interface ComponentEntry {
   includeUtils: boolean | null;
   manualNotes: string[] | null;
   usageCode: string | null;
-  props: unknown[] | null;
-  additionalPropSections: unknown[] | null;
+  props: PropDef[] | null;
+  additionalPropSections: { title: string; data: PropDef[] }[] | null;
 }
 
 export interface RegistryEntry {
